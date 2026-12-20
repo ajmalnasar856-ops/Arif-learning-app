@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4B0082">
+<title>ARIF Learning</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ overflow:hidden;
+ background:#fdf9ff;
+}
+
+.screen{
+ min-height:100vh;
+ width:100%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ position:relative;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 75% 50%,#e9d1ff 0%,transparent 48%),
+ radial-gradient(ellipse at 85% 75%,#d9f8df 0%,transparent 35%),
+ linear-gradient(140deg,#fff,#f5eaff,#fff);
+}
+
+/* Purple decorations */
+.topWave{
+ position:absolute;
+ top:-100px;
+ left:-10%;
+ width:120%;
+ height:210px;
+ background:linear-gradient(120deg,#30005e,#7600e9,#bd40ff);
+ border-radius:0 0 50% 30%;
+ transform:rotate(-4deg);
+}
+
+.bottomWave{
+ position:absolute;
+ bottom:-130px;
+ left:-10%;
+ width:120%;
+ height:220px;
+ background:linear-gradient(120deg,#29004e,#6900ce,#a900ff);
+ border-radius:50% 50% 0 0;
+}
+
+.glow{
+ position:absolute;
+ width:230px;
+ height:230px;
+ background:#8dffad;
+ filter:blur(85px);
+ opacity:.22;
+ right:5%;
+ top:38%;
+}
+
+.decor{
+ position:absolute;
+ color:#a020f0;
+ opacity:.65;
+ font-size:35px;
+}
+.d1{top:17%;left:7%}
+.d2{top:22%;right:8%}
+.d3{bottom:20%;left:7%}
+.d4{bottom:18%;right:8%}
+
+.content{
+ position:relative;
+ z-index:2;
+ width:100%;
+ max-width:650px;
+ padding:18px 8px;
+}
+
+.slogan{
+ text-align:center;
+ color:#4b0082;
+ font-size:clamp(19px,5vw,30px);
+ font-weight:bold;
+ font-style:italic;
+ margin-bottom:35px;
+}
+
+.stage{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ width:100%;
+}
+
+.brand{
+ width:65%;
+ text-align:center;
+ position:relative;
+ z-index:3;
+}
+
+.logo{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ white-space:nowrap;
+ font-size:clamp(58px,15vw,105px);
+ font-weight:1000;
+ letter-spacing:-5px;
+}
+
+.letter{
+ background:linear-gradient(
+ 145deg,#b84cff,#7100e8,#31005f
+ );
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+ text-shadow:0 5px 18px #8b00ff30;
+}
+
+.a{
+ opacity:0;
+ animation:left 1s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+.r,.i{
+ opacity:0;
+ animation:top 1s cubic-bezier(.2,.8,.2,1) .25s forwards;
+}
+
+.f{
+ opacity:0;
+ animation:right 1s cubic-bezier(.2,.8,.2,1) .5s forwards;
+}
+
+.learning{
+ display:inline-block;
+ margin-top:14px;
+ padding:10px 18px;
+ border-radius:35px;
+ background:linear-gradient(100deg,#32005f,#8100ed,#bd49ff);
+ color:white;
+ font-size:clamp(24px,6vw,39px);
+ font-weight:900;
+ font-style:italic;
+ box-shadow:0 8px 25px #8000ff45;
+ opacity:0;
+ transform:translateY(100px);
+ animation:rise 1s ease 1.5s forwards;
+}
+
+/* Photo without border or frame */
+.photo{
+ width:43%;
+ max-width:245px;
+ height:auto;
+ max-height:440px;
+ object-fit:contain;
+ object-position:center bottom;
+ border:0;
+ border-radius:0;
+ box-shadow:none;
+ opacity:0;
+ filter:drop-shadow(0 10px 20px #7b20d530);
+ animation:photoShow 1.2s ease 2s forwards;
+}
+
+.tagline{
+ text-align:center;
+ margin-top:35px;
+ color:#4b0082;
+ font-size:clamp(11px,3vw,16px);
+ font-weight:900;
+ letter-spacing:3px;
+ opacity:0;
+ animation:rise .8s 2.5s forwards;
+}
+
+.line{
+ width:90%;
+ height:3px;
+ margin:15px auto;
+ background:linear-gradient(90deg,transparent,#8000ff,#4b0082,transparent);
+ border-radius:10px;
+}
+
+@keyframes left{
+ from{opacity:0;transform:translateX(-180px)}
+ to{opacity:1;transform:translateX(0)}
+}
+
+@keyframes top{
+ from{opacity:0;transform:translateY(-150px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes right{
+ from{opacity:0;transform:translateX(180px)}
+ to{opacity:1;transform:translateX(0)}
+}
+
+@keyframes rise{
+ to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes photoShow{
+ from{opacity:0;transform:translateX(90px)}
+ to{opacity:1;transform:translateX(0)}
+}
+
+@media(max-width:380px){
+ .brand{width:65%}
+ .photo{width:39%}
+ .logo{font-size:58px}
+ .content{padding:12px 3px}
+ .slogan{margin-bottom:25px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen">
+
+<div class="topWave"></div>
+<div class="bottomWave"></div>
+<div class="glow"></div>
+
+<div class="decor d1">✦</div>
+<div class="decor d2">✧</div>
+<div class="decor d3">✦</div>
+<div class="decor d4">✧</div>
+
+<div class="content">
+
+<div class="slogan">
+Study Smart...<br>
+Grow Better...
+</div>
+
+<div class="stage">
+
+<div class="brand">
+
+<div class="logo">
+<span class="letter a">A</span>
+<span class="letter r">R</span>
+<span class="letter i">I</span>
+<span class="letter f">F</span>
+</div>
+
+<div class="learning">Learning</div>
+
+</div>
+
+<img class="photo"
+src="founder.png"
+alt="Arif">
+
+</div>
+
+<div class="tagline">
+LEARN &nbsp; • &nbsp; PRACTICE &nbsp; • &nbsp; EXCEL
+</div>
+
+<div class="line"></div>
+
+</div>
+</div>
+
+</body>
+</html>
